@@ -12,13 +12,16 @@ cask "supabasefolder" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "SupaBaseFolder.app"
 
   # ponytail: ad-hoc signed, so clear quarantine; drop this once the app is notarized.
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/SupaBaseFolder.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "SupaBaseFolder.app"],
+        chdir:          ".",
+        writable_paths: ["SupaBaseFolder.app"],
+        writable_base:  :appdir
   end
-
 end
